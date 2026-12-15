@@ -65,3 +65,10 @@ builds of all platforms with
 
 MIT, see [LICENSE](LICENSE). Changes are listed in
 [README_CHANGES.md](README_CHANGES.md).
+
+## Manual as PDF
+
+The whole manual is available as a PDF:
+[vscp-cli.pdf](https://github.com/grodansparadis/vscp-cli/releases/download/docs-latest/vscp-cli.pdf) (latest, made from the docs on main).
+Every release includes the PDF manual of its own version, made by the
+**PDF manual** workflow; see [docs/tools/README.md](docs/tools/README.md).

@@ -21,3 +21,5 @@
 * Other documentation
   * [VSCP specification](https://grodansparadis.github.io/vscp-doc-spec/#/)
   * [Documentation site](https://docs.vscp.org)
+* [Whole manual (print)](print.md)
+* [Manual as PDF](https://github.com/grodansparadis/vscp-cli/releases/download/docs-latest/vscp-cli.pdf)
