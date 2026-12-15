@@ -25,10 +25,10 @@
 
 #define VSCPCLI_VERSION_YEAR  26
 #define VSCPCLI_VERSION_MONTH 12
-#define VSCPCLI_VERSION_PATCH 1
+#define VSCPCLI_VERSION_PATCH 2
 
-#define VSCPCLI_VERSION_STR   "26.12.1"
-#define VSCPCLI_VERSION       0x1A0C0001UL
+#define VSCPCLI_VERSION_STR   "26.12.2"
+#define VSCPCLI_VERSION       0x1A0C0002UL
 
 #define VSCPCLI_VERSION_CODE(year, month, patch) (((unsigned long) (year) << 24) | ((unsigned long) (month) << 16) | (patch))
 
