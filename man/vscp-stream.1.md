@@ -31,8 +31,9 @@ Encapsulated class 532 and zoned stream type 38 are not collected.
 # OPTIONS
 
 **-f**, **\-\-format** *FMT*
-:   **text** (default), **hex** or **binary**. Binary means hexadecimal
-    bytes, not raw binary stdout.
+:   **text** (default), **hex** or **binary** (both a hexadecimal dump,
+    one line per stream), or **raw**: only the bytes of each stream, with no
+    time, GUID or newline, to stdout and, with **-l**, appended to the file.
 
 **\-\-from** *GUID*
 :   Exact full GUID, in any supported VSCP form, including **::01**,
@@ -84,6 +85,7 @@ a stop timer expires. Incomplete data is discarded with a stderr notification.
     vscp-stream -i socketcan --device can0 -N 7 -f hex
     vscp-stream -i tcpip -H server --from '{::01,07}' --ready-timeout 1000
     vscp-stream -i udp --from -:07 -n 1 --duration 10000 -l stream.log
+    vscp-stream -i socketcan --device can0 -N 7 -f raw -n 1 > picture.jpg
 
 # SEE ALSO
 

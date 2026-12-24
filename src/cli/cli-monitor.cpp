@@ -2,6 +2,8 @@
 
 #ifdef _WIN32
 #include <pch.h>
+#include <fcntl.h>
+#include <io.h>
 #endif
 
 #include "cli-monitor.h"
@@ -30,6 +32,7 @@ namespace {
 
 struct MonitorOptions {
   bool hex = false;
+  bool raw = false; // stream: only the bytes of each message, no text
   bool quiet = false;
   std::string logFile;
   uint64_t count = 0;
@@ -237,9 +240,33 @@ private:
     return true;
   }
 
+  bool writeRaw(const std::vector<uint8_t> &data, std::string &error)
+  {
+    if (!m_options.quiet && !data.empty() &&
+        ((fwrite(data.data(), 1, data.size(), stdout) != data.size()) || (fflush(stdout) != 0))) {
+      error = "unable to write stdout";
+      return false;
+    }
+    if (m_log && !data.empty() &&
+        ((fwrite(data.data(), 1, data.size(), m_log) != data.size()) || (fflush(m_log) != 0))) {
+      error = "unable to write log file";
+      return false;
+    }
+    ++m_printed;
+    return true;
+  }
+
   bool flush(Messages::iterator it, std::string &error)
   {
     const auto &message = it->second;
+    if (m_options.raw) {
+      if (!writeRaw(message.data, error)) {
+        return false;
+      }
+      m_buffered -= message.data.size();
+      m_pending.erase(it);
+      return true;
+    }
     std::string line = localTimeString() + " " + formatGuid(it->first.first);
     if (MonitorKind::Stream == m_kind) {
       line += " stream";
@@ -353,13 +380,16 @@ runMonitor(int argc, char **argv, MonitorKind kind)
   ArgParser parser(name, "[OPTIONS]", description);
   parser.group("Output");
   if (MonitorKind::Stream == kind) {
-    parser.option("format", 'f', "FMT", "text (default), hex or binary (hexadecimal byte dump)",
+    parser.option("format", 'f', "FMT",
+                  "text (default), hex or binary (hexadecimal byte dump), or raw (only the bytes "
+                  "of each stream, for a file or a pipe)",
                   [&](const std::string &v, std::string &) {
                     std::string value = lower(v);
-                    if ((value != "text") && (value != "hex") && (value != "binary")) {
+                    if ((value != "text") && (value != "hex") && (value != "binary") && (value != "raw")) {
                       return false;
                     }
-                    options.hex = value != "text";
+                    options.raw = value == "raw";
+                    options.hex = (value == "hex") || (value == "binary");
                     return true;
                   });
   }
@@ -450,12 +480,17 @@ runMonitor(int argc, char **argv, MonitorKind kind)
   auto closeLog = [](FILE *file) { fclose(file); };
   std::unique_ptr<FILE, decltype(closeLog)> log(nullptr, closeLog);
   if (!options.logFile.empty()) {
-    log.reset(fopen(options.logFile.c_str(), "a"));
+    log.reset(fopen(options.logFile.c_str(), options.raw ? "ab" : "a"));
     if (!log) {
       fprintf(stderr, "%s: unable to open %s: %s\n", name, options.logFile.c_str(), strerror(errno));
       return EXIT_USAGE;
     }
   }
+#ifdef _WIN32
+  if (options.raw) {
+    _setmode(_fileno(stdout), _O_BINARY); // no CR added before LF bytes
+  }
+#endif
   installSignalHandlers();
   auto client = openClient(conn, error);
   if (!client) {

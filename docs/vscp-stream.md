@@ -1,7 +1,8 @@
 # vscp-stream
 
 Collect CLASS1.INFORMATION (20), type 36 (0x24), Stream Data. Display each
-assembled stream as text (default) or a hexadecimal byte dump.
+assembled stream as text (default) or a hexadecimal byte dump, or write
+only its bytes (`-f raw`) to a file or a pipe.
 
 ```
 vscp-stream [OPTIONS]
@@ -31,7 +32,7 @@ are collected, not encapsulated class 532 or zoned stream type 38.
 
 | Option | Description |
 | :----- | :---------- |
-| `-f, --format FMT` | `text` (default), `hex` or `binary`. `binary` means a hexadecimal dump, not raw stdout bytes |
+| `-f, --format FMT` | `text` (default), `hex` or `binary` (both a hexadecimal dump on one line per stream), or `raw`: only the bytes of each stream, one after the other, with no time, GUID or newline. With `-l` the bytes are appended to the file |
 | `--from GUID` | Exact full-GUID selection; all [supported GUID forms](formats.md) accepted, including `-` for zero |
 | `-N, --node NICKNAME` | Match the last GUID byte, decimal or `0x` hexadecimal, 0-255 |
 | `--ready-timeout MS` | Per-stream inactivity before display, default 500, minimum 1 |
@@ -55,7 +56,13 @@ interfaces. No more than 1024 unfinished streams are buffered.
 vscp-stream -i socketcan --device can0 -N 7 -f hex
 vscp-stream -i tcpip -H server --from '{::01,07}' -f text --ready-timeout 1000
 vscp-stream -i udp --from -:07 -n 1 --duration 10000 -l stream.log
+vscp-stream -i socketcan --device can0 -N 7 -f raw -n 1 > picture.jpg   # one stream, as a file
+vscp-stream -i tcpip -H server -N 7 -f raw -q -l data.bin             # all streams, appended
 ```
+
+With `-f raw`, keep the node selection narrow (`-N` or `--from`): the
+bytes of streams from different nodes would follow each other in the
+output with nothing between them.
 
 ## Exit status
 

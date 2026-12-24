@@ -410,6 +410,24 @@ class MonitorLoopbackTest(unittest.TestCase):
             self.assertIn("stream bytes=260 hex=", out)
             self.assertEqual(out.split(" hex=")[1].strip(), data.hex(" ").upper())
 
+    def test_stream_raw_bytes_to_file(self):
+        first = bytes([0, 10, 13, 255, 26, 65])
+        second = bytes([1, 2, 3])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "stream.bin")
+            with open(path, "wb") as f:
+                f.write(b"OLD")
+            with self.receiver("vscp-stream", "-f", "raw", "-q", "-l", path,
+                               "--ready-timeout", "100", "-n", "2") as proc:
+                self.send(self.event(20, 36, [0, *first[:5]]),
+                          self.event(20, 36, [1, first[5]]))
+                time.sleep(0.4)
+                self.send(self.event(20, 36, [0, *second]))
+                out, _ = self.output(proc)
+            self.assertEqual(out, "")
+            with open(path, "rb") as f:
+                self.assertEqual(f.read(), b"OLD" + first + second)
+
     def test_streams_from_different_nodes_do_not_mix(self):
         with self.receiver("vscp-stream", "--ready-timeout", "100", "-n", "2") as proc:
             self.send(self.event(20, 36, [0, 65], "-:01"),
