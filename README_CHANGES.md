@@ -7,6 +7,8 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+## v261225
+
 - Docs: install with apt from the VSCP apt repository, https://apt.vscp.org
 - vscp-stream `-f raw`: writes only the bytes of each stream, to stdout or appended to the `-l` file, for saving a file sent as Stream Data or piping it on.
 
