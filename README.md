@@ -8,6 +8,8 @@
 [![Windows](https://github.com/grodansparadis/vscp-cli/actions/workflows/build-windows.yml/badge.svg?branch=main)](https://github.com/grodansparadis/vscp-cli/actions/workflows/build-windows.yml?query=branch%3Amain+is%3Asuccess)
 [![Project Status: Active](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
 
+**Documentation:** <https://grodansparadis.github.io/vscp-cli/>
+
 Command line tools for [VSCP](https://www.vscp.org). Send, dump and generate
 events, read and write registers, fetch the GUID and MDF of nodes and find
 the nodes on a segment, over every VSCP transport: tcp/ip, UDP, multicast,
