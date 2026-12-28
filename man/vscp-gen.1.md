@@ -203,7 +203,7 @@ Native Level II floating point pressure measurements:
 
 # SEE ALSO
 
-**vscp-send**(1), **vscp-dump**(1), **vscp-reg**(1), **vscp-info**(1), **vscp-scan**(1), **vscpsim**(1), **vscpd**(8)
+**vscp-cli**(1), **vscp-send**(1), **vscp-dump**(1), **vscp-reg**(1), **vscp-info**(1), **vscp-scan**(1), **vscpsim**(1), **vscpd**(8)
 
 The full documentation: <https://github.com/grodansparadis/vscp-cli/tree/main/docs>
 

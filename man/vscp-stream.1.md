@@ -89,6 +89,6 @@ a stop timer expires. Incomplete data is discarded with a stderr notification.
 
 # SEE ALSO
 
-**vscp-dump**(1), **vscp-log**(1), **vscp-diagnostic**(1), **vscp-error**(1)
+**vscp-cli**(1), **vscp-dump**(1), **vscp-log**(1), **vscp-diagnostic**(1), **vscp-error**(1)
 
 The full documentation: <https://github.com/grodansparadis/vscp-cli/tree/main/docs>

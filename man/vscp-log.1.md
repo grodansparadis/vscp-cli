@@ -89,6 +89,6 @@ when a stop timer expires. Unfinished data is discarded with a stderr notificati
 
 # SEE ALSO
 
-**vscp-dump**(1), **vscp-stream**(1), **vscp-diagnostic**(1), **vscp-error**(1)
+**vscp-cli**(1), **vscp-dump**(1), **vscp-stream**(1), **vscp-diagnostic**(1), **vscp-error**(1)
 
 The full documentation: <https://github.com/grodansparadis/vscp-cli/tree/main/docs>

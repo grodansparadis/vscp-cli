@@ -47,7 +47,8 @@ The [docs](docs/README.md) folder is a docsify site: getting started,
 [install and download](docs/installing.md),
 [connecting and security](docs/connecting.md) (all interfaces, TLS,
 encryption, configuration files), [event formats](docs/formats.md) and one
-page per tool. Every tool also has `--help`.
+page per tool. Every tool also has `--help` and a man page; `man vscp-cli`
+gives an overview of all of them.
 
 ## Download
 

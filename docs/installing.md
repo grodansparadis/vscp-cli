@@ -76,8 +76,16 @@ sudo apt install ./vscp-cli_*_arm64.deb
 vscp-send --version
 ```
 
+The package installs a man page for every tool and an overview page,
+`vscp-cli(1)`:
+
+```bash
+man vscp-cli     # all tools and the options they share
+man vscp-send    # one tool
+```
+
 The archive holds the files as installed below `/usr` (`usr/bin/vscp-*`,
-the examples and the documentation). Install the libraries and unpack it:
+the man pages in `usr/share/man/man1`, the examples and the documentation). Install the libraries and unpack it:
 
 ```bash
 sudo apt install libmosquitto1 libexpat1 libcurl4 libssl3
@@ -124,7 +132,7 @@ and a C++17 compiler are needed, plus OpenSSL, libmosquitto, expat and curl.
 ### Linux / Raspberry Pi
 
 ```bash
-sudo apt install build-essential cmake git libmosquitto-dev libexpat1-dev libssl-dev libcurl4-openssl-dev
+sudo apt install build-essential cmake git pandoc libmosquitto-dev libexpat1-dev libssl-dev libcurl4-openssl-dev
 git clone https://github.com/grodansparadis/vscp-cli.git
 cd vscp-cli
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
@@ -132,6 +140,11 @@ cmake --build build --parallel
 ctest --test-dir build --output-on-failure
 sudo cmake --install build
 ```
+
+The man pages (`man/*.1.md`) are converted with
+[pandoc](https://pandoc.org) and installed in `share/man/man1`. Without
+pandoc they are left out with a warning; `-DBUILD_MAN_PAGES=OFF` turns them
+off.
 
 ### Packages
 

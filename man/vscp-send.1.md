@@ -196,7 +196,7 @@ Replay a recording:
 
 # SEE ALSO
 
-**vscp-dump**(1), **vscp-gen**(1), **vscp-reg**(1), **vscp-info**(1), **vscp-scan**(1), **vscpsim**(1), **vscpd**(8)
+**vscp-cli**(1), **vscp-dump**(1), **vscp-gen**(1), **vscp-reg**(1), **vscp-info**(1), **vscp-scan**(1), **vscpsim**(1), **vscpd**(8)
 
 The full documentation: <https://github.com/grodansparadis/vscp-cli/tree/main/docs>
 

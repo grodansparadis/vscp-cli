@@ -8,6 +8,8 @@ tagged, rename **Unreleased** to the version and date, and start a new
 ## Unreleased
 
 - vscp library b77097bc: VSCP event dates read from JSON and XML were one month late, and the legacy JSON key `vscpObId` is read
+- Man page vscp-cli(1): an overview of all the tools, the options they share, the example files and the exit status. Every tool's man page refers to it, and the install guide tells how to read the man pages
+
 ## v261225
 
 - Docs: install with apt from the VSCP apt repository, https://apt.vscp.org

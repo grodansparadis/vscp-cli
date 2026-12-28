@@ -65,6 +65,6 @@ Receiving an error event does not itself produce a failure status.
 
 # SEE ALSO
 
-**vscp-dump**(1), **vscp-diagnostic**(1), **vscp-log**(1), **vscp-stream**(1)
+**vscp-cli**(1), **vscp-dump**(1), **vscp-diagnostic**(1), **vscp-log**(1), **vscp-stream**(1)
 
 The full documentation: <https://github.com/grodansparadis/vscp-cli/tree/main/docs>
