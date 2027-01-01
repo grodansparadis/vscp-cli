@@ -7,7 +7,7 @@
 //   vscp-info -i tcpip -H server -N 0x12 --mdf
 //   vscp-info -i socketcan -N 7 --mdf-save node7.xml
 //
-// Copyright (c) 2000-2026 Åke Hedman, Grodans Paradis AB
+// Copyright (c) 2000-2027 Åke Hedman, Grodans Paradis AB
 // SPDX-License-Identifier: MIT
 //
 

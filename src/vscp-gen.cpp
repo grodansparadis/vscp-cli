@@ -7,7 +7,7 @@
 //   vscp-gen -i tcpip -C 20 -T 3 -n 100 -g 10
 //   vscp-gen -i multicast --level2 -L r
 //
-// Copyright (c) 2000-2026 Åke Hedman, Grodans Paradis AB
+// Copyright (c) 2000-2027 Åke Hedman, Grodans Paradis AB
 // SPDX-License-Identifier: MIT
 //
 

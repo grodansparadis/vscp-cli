@@ -2,7 +2,7 @@
 //
 // Node information from the standard registers and the MDF
 //
-// Copyright (c) 2000-2026 Åke Hedman, Grodans Paradis AB
+// Copyright (c) 2000-2027 Åke Hedman, Grodans Paradis AB
 // SPDX-License-Identifier: MIT
 //
 

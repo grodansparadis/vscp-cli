@@ -2,7 +2,7 @@
 //
 // Event input and output formats for the VSCP command line tools
 //
-// Copyright (c) 2000-2026 Åke Hedman, Grodans Paradis AB
+// Copyright (c) 2000-2027 Åke Hedman, Grodans Paradis AB
 // SPDX-License-Identifier: MIT
 //
 

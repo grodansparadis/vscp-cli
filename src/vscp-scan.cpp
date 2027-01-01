@@ -10,7 +10,7 @@
 //   vscp-scan -i socketcan --device can0
 //   vscp-scan -i tcpip -H server --slow --from 1 --to 32 --info
 //
-// Copyright (c) 2000-2026 Åke Hedman, Grodans Paradis AB
+// Copyright (c) 2000-2027 Åke Hedman, Grodans Paradis AB
 // SPDX-License-Identifier: MIT
 //
 

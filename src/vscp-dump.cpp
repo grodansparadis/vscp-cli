@@ -6,7 +6,7 @@
 //   vscp-dump -i tcpip -H server -f json --class 10 --count 20
 //   vscp-dump -i multicast -f string > events.txt   (replay with vscp-send --file)
 //
-// Copyright (c) 2000-2026 Åke Hedman, Grodans Paradis AB
+// Copyright (c) 2000-2027 Åke Hedman, Grodans Paradis AB
 // SPDX-License-Identifier: MIT
 //
 

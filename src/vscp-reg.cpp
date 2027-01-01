@@ -7,7 +7,7 @@
 //   vscp-reg -i tcpip -N 0x12 --page 1 write 0x10 1 2 3
 //   vscp-reg -i socketcan -N 7 dump
 //
-// Copyright (c) 2000-2026 Åke Hedman, Grodans Paradis AB
+// Copyright (c) 2000-2027 Åke Hedman, Grodans Paradis AB
 // SPDX-License-Identifier: MIT
 //
 

@@ -6,7 +6,7 @@
 //   vscp-send -i tcpip -E "0,20,3,0,,0,-,0,1,2"
 //   vscp-dump -i udp -f string > log.txt; vscp-send -i tcpip --file log.txt
 //
-// Copyright (c) 2000-2026 Åke Hedman, Grodans Paradis AB
+// Copyright (c) 2000-2027 Åke Hedman, Grodans Paradis AB
 // SPDX-License-Identifier: MIT
 //
 
